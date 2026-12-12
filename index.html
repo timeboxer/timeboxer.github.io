@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101510"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Timebox"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><title>Timebox — make the time count</title><style>
 :root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,sans-serif;background:#101510;color:#eef3e8}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 68% 28%,#273827 0,transparent 42%),#101510;min-height:100vh}main{max-width:1440px;margin:auto;padding:32px 6vw 26px}.nav,.foot{display:flex;justify-content:space-between;align-items:center}.brand{font-weight:750;letter-spacing:-.05em;font-size:1.35rem}.brand span{color:#c5f36c}.pill,.eyebrow,.label,.foot{font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;color:#acb9a7}.pill{border:1px solid #53634f;border-radius:99px;padding:10px 15px}.hero{padding:105px 0 58px;display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:end}.eyebrow{color:#c5f36c;font-weight:650}h1{font-size:clamp(3.8rem,8vw,7.8rem);letter-spacing:-.075em;line-height:.94;margin:24px 0 0;font-weight:550}h1 em{font-family:Georgia,serif;font-weight:400;color:#c5f36c}.intro{max-width:360px;color:#aab8a7;line-height:1.7;margin:0 0 8px auto;font-size:1rem}.panel{border-top:1px solid #465345;padding-top:32px;display:grid;grid-template-columns:1fr 2.2fr;gap:40px}.heading{font-size:1.55rem;letter-spacing:-.04em;margin:12px 0}.muted{color:#9ba998;line-height:1.6;font-size:.95rem}.clocks{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.clock{text-align:center}.dial{--p:0;position:relative;display:grid;place-items:center;aspect-ratio:1;border-radius:50%;background:conic-gradient(#c5f36c calc(var(--p)*1%),#3a4938 0);padding:3px}.dial.pulse{animation:pulse .42s ease-out}@keyframes pulse{0%{transform:scale(1);filter:brightness(1)}40%{transform:scale(1.05);filter:brightness(1.4)}100%{transform:scale(1);filter:brightness(1)}}@media(prefers-reduced-motion:reduce){.dial.pulse{animation:none}}.dial:before{content:'';position:absolute;inset:10%;border:1px dashed #546851;border-radius:50%}.inner{width:100%;height:100%;background:#172119;border-radius:50%;display:grid;place-content:center}.number{font-size:clamp(2rem,4vw,4.4rem);line-height:1;letter-spacing:-.07em;font-weight:500}.clock .label{margin-top:17px}.lower{margin-top:70px;border-top:1px solid #465345;padding:30px 0 55px;display:grid;grid-template-columns:1fr 2.2fr;gap:40px}.elapsed{display:flex;align-items:baseline;gap:15px;flex-wrap:wrap}.elapsed strong{font-size:clamp(3rem,6vw,5.5rem);letter-spacing:-.07em;font-weight:500}.elapsed span{color:#b4c1af}.foot{border-top:1px solid #465345;padding-top:24px;line-height:1.5}.foot span:last-child{text-align:right}@media(max-width:700px){main{padding:24px}.hero{padding:75px 0 48px;display:block}.intro{margin:28px 0 0}.panel,.lower{grid-template-columns:1fr;gap:25px}.clocks{grid-template-columns:repeat(2,1fr);gap:24px 16px}.dial{padding:2px}.number{font-size:clamp(1.7rem,8vw,3rem)}.clock .label{font-size:.65rem}.lower{margin-top:50px}.pill{font-size:.65rem}.foot{gap:20px}}
-.action{border:0;border-radius:99px;background:#c5f36c;color:#101510;font:inherit;font-weight:700;padding:15px 24px;cursor:pointer;margin-top:12px}.action:focus-visible{outline:3px solid #fff;outline-offset:4px}.action[hidden]{display:none}</style></head><body><main><nav class="nav"><div class="brand"><span>◷</span> timebox</div><div class="pill">A little perspective on time</div></nav><section class="hero"><div><div class="eyebrow">Your time, in motion</div><h1>Make the<br><em>time</em> count.</h1></div><p class="intro">Start a timebox and make the time count. It will end at a randomly chosen moment, 7 to 14 days from now.</p></section><section class="panel"><div><div class="eyebrow">Looking ahead</div><h2 class="heading">Your timebox</h2><p class="muted">Start when you are ready. Your timebox will end between 10 p.m. and 1 a.m. local time.</p><button class="action" id="start" type="button">Start a timebox</button><p class="muted" id="status" role="status"></p></div><div class="clocks" aria-label="Time remaining in your timebox"><div class="clock"><div class="dial" id="days-dial"><div class="inner"><div class="number" id="days">—</div></div></div><div class="label">Days remaining</div></div><div class="clock"><div class="dial" id="hours-dial"><div class="inner"><div class="number" id="hours">—</div></div></div><div class="label">Hours</div></div><div class="clock"><div class="dial" id="minutes-dial"><div class="inner"><div class="number" id="minutes">—</div></div></div><div class="label">Minutes</div></div><div class="clock"><div class="dial" id="seconds-dial"><div class="inner"><div class="number" id="seconds">—</div></div></div><div class="label">Seconds</div></div></div></section><section class="lower"><div><div class="eyebrow">Your timebox</div><h2 class="heading">The details</h2></div><div><p class="muted" id="details">Your end time will appear here after you start.</p></div></section><footer class="foot"><span>Time is what you make of it.</span><span id="timezone"></span></footer></main><script>
+.action{border:0;border-radius:99px;background:#c5f36c;color:#101510;font:inherit;font-weight:700;padding:15px 24px;cursor:pointer;margin-top:12px}body.overtime{background:radial-gradient(ellipse at 68% 28%,#4a3919 0,transparent 42%),#19150c}body.overtime .brand span,body.overtime .eyebrow,body.overtime h1 em{color:#f1c75b}body.overtime .dial{background:conic-gradient(#f1c75b calc(var(--p)*1%),#564929 0)}body.overtime .inner{background:#292214}body.overtime .dial:before{border-color:#806c3c}body.overtime .action{background:#f1c75b}body.overtime .panel,body.overtime .lower,body.overtime .foot{border-color:#665630}body.overtime .pill{border-color:#806c3c}body.overtime .muted,body.overtime .intro,body.overtime .label,body.overtime .foot,body.overtime .pill{color:#c7b994}.end-action{background:transparent;color:#f2b5a4;border:1px solid #a56859}.end-warning{color:#f2b5a4;line-height:1.5}.cancel-action{background:transparent;color:#eef3e8;border:1px solid #71806d;margin-left:8px}body.overtime .end-action{background:transparent;color:#f2b5a4}body.overtime .cancel-action{background:transparent;color:#eef3e8}.action:focus-visible{outline:3px solid #fff;outline-offset:4px}.action[hidden]{display:none}</style></head><body><main><nav class="nav"><div class="brand"><span>◷</span> timebox</div><div class="pill">A little perspective on time</div></nav><section class="hero"><div><div class="eyebrow">Your time, in motion</div><h1>Make the<br><em>time</em> count.</h1></div><p class="intro">Start a timebox and make the time count. It will end at a randomly chosen moment, 7 to 14 days from now, followed by 15 to 45 minutes of overtime.</p></section><section class="panel"><div><div class="eyebrow">Looking ahead</div><h2 class="heading">Your timebox</h2><p class="muted">Start when you are ready. Your timebox will end between 10 p.m. and 1 a.m. local time.</p><button class="action" id="start" type="button">Start a timebox</button><button class="action end-action" id="end" type="button" hidden>End timebox</button><button class="action cancel-action" id="cancel-end" type="button" hidden>Cancel</button><p class="end-warning" id="end-warning" role="status"></p><p class="muted" id="status" role="status"></p></div><div class="clocks" aria-label="Time remaining in your timebox"><div class="clock"><div class="dial" id="days-dial"><div class="inner"><div class="number" id="days">—</div></div></div><div class="label">Days remaining</div></div><div class="clock"><div class="dial" id="hours-dial"><div class="inner"><div class="number" id="hours">—</div></div></div><div class="label">Hours</div></div><div class="clock"><div class="dial" id="minutes-dial"><div class="inner"><div class="number" id="minutes">—</div></div></div><div class="label">Minutes</div></div><div class="clock"><div class="dial" id="seconds-dial"><div class="inner"><div class="number" id="seconds">—</div></div></div><div class="label">Seconds</div></div></div></section><section class="lower"><div><div class="eyebrow">Your timebox</div><h2 class="heading">The details</h2></div><div><p class="muted" id="details">Your end time will appear here after you start.</p></div></section><footer class="foot"><span>Time is what you make of it.</span><span id="timezone"></span></footer></main><script>
 const storageKey = 'timebox-current-v1';
 const day = 86400000, hour = 3600000, minute = 60000;
 let box = null;
@@ -9,15 +9,48 @@ try {
   const saved = JSON.parse(localStorage.getItem(storageKey));
   if (saved && Number.isFinite(saved.start) && Number.isFinite(saved.end) && saved.end > saved.start) box = saved;
 } catch (_) {}
+// Assign overtime once, including for timeboxes saved by older versions.
+if (box && !(Number.isFinite(box.overtimeEnd) && box.overtimeEnd >= box.end + 15 * minute && box.overtimeEnd <= box.end + 45 * minute)) {
+  box.overtimeEnd = box.end + 15 * minute + Math.floor(Math.random() * (30 * minute + 1));
+  try { localStorage.setItem(storageKey, JSON.stringify(box)); } catch (_) {}
+}
 const startButton = document.getElementById('start');
+const endButton = document.getElementById('end');
+const cancelEndButton = document.getElementById('cancel-end');
+let endStep = 0;
+function resetEndConfirmation() {
+  endStep = 0;
+  document.getElementById('end-warning').textContent = '';
+  endButton.textContent = 'End timebox';
+  cancelEndButton.hidden = true;
+}
+endButton.addEventListener('click', () => {
+  if (!box || box.manuallyEndedAt || Date.now() >= box.overtimeEnd) { resetEndConfirmation(); update(); return; }
+  endStep++;
+  if (endStep === 1) {
+    document.getElementById('end-warning').textContent = 'Ending this timebox cannot be undone. Overtime will not start.';
+    endButton.textContent = 'Continue ending timebox';
+    cancelEndButton.hidden = false;
+  } else if (endStep === 2) {
+    document.getElementById('end-warning').textContent = 'Final warning: the next press ends this timebox permanently. This cannot be undone, and there will be no overtime.';
+    endButton.textContent = 'End permanently';
+  } else {
+    box.manuallyEndedAt = Date.now();
+    try { localStorage.setItem(storageKey, JSON.stringify(box)); } catch (_) {}
+    resetEndConfirmation();
+    update();
+  }
+});
+cancelEndButton.addEventListener('click', resetEndConfirmation);
 function startTimebox() {
+  resetEndConfirmation();
   const start = Date.now();
   let end;
   // Sample instants in the allowed duration until one falls in the local evening window.
   do {
     end = start + 7 * day + Math.floor(Math.random() * (7 * day + 1));
   } while (!(new Date(end).getHours() >= 22 || new Date(end).getHours() < 1));
-  box = { start, end };
+  box = { start, end, overtimeEnd: end + 15 * minute + Math.floor(Math.random() * (30 * minute + 1)) };
   try { localStorage.setItem(storageKey, JSON.stringify(box)); } catch (_) {
     document.getElementById('status').textContent = 'Your browser could not save this timebox; keep this page open.';
   }
@@ -26,16 +59,26 @@ function startTimebox() {
 startButton.addEventListener('click', startTimebox);
 function update() {
   const now = Date.now();
-  const remaining = box ? Math.max(0, box.end - now) : 0;
-  const active = box && remaining > 0;
+  const manuallyEnded = !!box && Number.isFinite(box.manuallyEndedAt);
+  const overtime = !!box && !manuallyEnded && now >= box.end && now < box.overtimeEnd;
+  const target = box ? (now >= box.end ? box.overtimeEnd : box.end) : 0;
+  const remaining = box && !manuallyEnded ? Math.max(0, target - now) : 0;
+  const active = !!box && remaining > 0;
+  document.body.classList.toggle('overtime', overtime);
+  document.querySelector('.panel .heading').textContent = overtime ? 'Overtime' : 'Your timebox';
+  document.querySelector('.clocks').setAttribute('aria-label', overtime ? 'Time remaining in overtime' : 'Time remaining in your timebox');
   startButton.hidden = !!active;
+  endButton.hidden = !active;
+  if (!active && endStep) resetEndConfirmation();
   startButton.textContent = box ? 'Start another timebox' : 'Start a timebox';
   const status = document.getElementById('status');
-  if (box && !active) status.textContent = 'Your timebox has ended.';
+  if (manuallyEnded) status.textContent = 'Your timebox was ended manually. No overtime was started.';
+  else if (box && !active) status.textContent = 'Your timebox and overtime have ended.';
+  else if (overtime) status.textContent = 'Your timebox has ended. Overtime is running.';
   else if (!box) status.textContent = 'No timebox running yet.';
   else if (!status.textContent.includes('could not save')) status.textContent = 'Your timebox is running.';
   document.getElementById('details').textContent = box
-    ? 'Started ' + new Date(box.start).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) + ' · Ends ' + new Date(box.end).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })
+    ? 'Started ' + new Date(box.start).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) + (manuallyEnded ? ' · Ended manually ' + new Date(box.manuallyEndedAt).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) : ' · Timebox ends ' + new Date(box.end).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) + ' · Overtime ends ' + new Date(box.overtimeEnd).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }))
     : 'Your end time will appear here after you start.';
   const values = [['days', Math.floor(remaining / day)], ['hours', Math.floor(remaining % day / hour)], ['minutes', Math.floor(remaining % hour / minute)], ['seconds', Math.floor(remaining % minute / 1000)]];
   for (const [id, n] of values) {
@@ -45,7 +88,7 @@ function update() {
       el.textContent = value;
     }
   }
-  for (const [id, p] of [['days', box ? remaining / (box.end - box.start) : 0], ['hours', (remaining % day) / day], ['minutes', (remaining % hour) / hour], ['seconds', (remaining % minute) / minute]]) document.getElementById(id + '-dial').style.setProperty('--p', p * 100);
+  for (const [id, p] of [['days', box ? remaining / (overtime ? box.overtimeEnd - box.end : box.end - box.start) : 0], ['hours', (remaining % day) / day], ['minutes', (remaining % hour) / hour], ['seconds', (remaining % minute) / minute]]) document.getElementById(id + '-dial').style.setProperty('--p', p * 100);
   document.getElementById('timezone').textContent = 'Your local time · ' + (Intl.DateTimeFormat().resolvedOptions().timeZone || 'local timezone');
 }
 update();
