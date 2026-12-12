@@ -1,4 +1,4 @@
-const CACHE = 'timebox-v4';
+const CACHE = 'timebox-v7';
 const APP_FILES = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', event => {

@@ -1,8 +1,10 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101510"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Timebox"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><title>Timebox — make the time count</title><style>
 :root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,sans-serif;background:#101510;color:#eef3e8}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 68% 28%,#273827 0,transparent 42%),#101510;min-height:100vh}main{max-width:1440px;margin:auto;padding:32px 6vw 26px}.nav,.foot{display:flex;justify-content:space-between;align-items:center}.brand{font-weight:750;letter-spacing:-.05em;font-size:1.35rem}.brand span{color:#c5f36c}.pill,.eyebrow,.label,.foot{font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;color:#acb9a7}.pill{border:1px solid #53634f;border-radius:99px;padding:10px 15px}.hero{padding:105px 0 58px;display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:end}.eyebrow{color:#c5f36c;font-weight:650}h1{font-size:clamp(3.8rem,8vw,7.8rem);letter-spacing:-.075em;line-height:.94;margin:24px 0 0;font-weight:550}h1 em{font-family:Georgia,serif;font-weight:400;color:#c5f36c}.intro{max-width:360px;color:#aab8a7;line-height:1.7;margin:0 0 8px auto;font-size:1rem}.panel{border-top:1px solid #465345;padding-top:32px;display:grid;grid-template-columns:1fr 2.2fr;gap:40px}.heading{font-size:1.55rem;letter-spacing:-.04em;margin:12px 0}.muted{color:#9ba998;line-height:1.6;font-size:.95rem}.clocks{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.clock{text-align:center}.dial{--p:0;position:relative;display:grid;place-items:center;aspect-ratio:1;border-radius:50%;background:conic-gradient(#c5f36c calc(var(--p)*1%),#3a4938 0);padding:3px}.dial.pulse{animation:pulse .42s ease-out}@keyframes pulse{0%{transform:scale(1);filter:brightness(1)}40%{transform:scale(1.05);filter:brightness(1.4)}100%{transform:scale(1);filter:brightness(1)}}@media(prefers-reduced-motion:reduce){.dial.pulse{animation:none}}.dial:before{content:'';position:absolute;inset:10%;border:1px dashed #546851;border-radius:50%}.inner{width:100%;height:100%;background:#172119;border-radius:50%;display:grid;place-content:center}.number{font-size:clamp(2rem,4vw,4.4rem);line-height:1;letter-spacing:-.07em;font-weight:500}.clock .label{margin-top:17px}.lower{margin-top:70px;border-top:1px solid #465345;padding:30px 0 55px;display:grid;grid-template-columns:1fr 2.2fr;gap:40px}.elapsed{display:flex;align-items:baseline;gap:15px;flex-wrap:wrap}.elapsed strong{font-size:clamp(3rem,6vw,5.5rem);letter-spacing:-.07em;font-weight:500}.elapsed span{color:#b4c1af}.foot{border-top:1px solid #465345;padding-top:24px;line-height:1.5}.foot span:last-child{text-align:right}@media(max-width:700px){main{padding:24px}.hero{padding:75px 0 48px;display:block}.intro{margin:28px 0 0}.panel,.lower{grid-template-columns:1fr;gap:25px}.clocks{grid-template-columns:repeat(2,1fr);gap:24px 16px}.dial{padding:2px}.number{font-size:clamp(1.7rem,8vw,3rem)}.clock .label{font-size:.65rem}.lower{margin-top:50px}.pill{font-size:.65rem}.foot{gap:20px}}
-.action{border:0;border-radius:99px;background:#c5f36c;color:#101510;font:inherit;font-weight:700;padding:15px 24px;cursor:pointer;margin-top:12px}body.overtime{background:radial-gradient(ellipse at 68% 28%,#4a3919 0,transparent 42%),#19150c}body.overtime .brand span,body.overtime .eyebrow,body.overtime h1 em{color:#f1c75b}body.overtime .dial{background:conic-gradient(#f1c75b calc(var(--p)*1%),#564929 0)}body.overtime .inner{background:#292214}body.overtime .dial:before{border-color:#806c3c}body.overtime .action{background:#f1c75b}body.overtime .panel,body.overtime .lower,body.overtime .foot{border-color:#665630}body.overtime .pill{border-color:#806c3c}body.overtime .muted,body.overtime .intro,body.overtime .label,body.overtime .foot,body.overtime .pill{color:#c7b994}.end-action{background:transparent;color:#f2b5a4;border:1px solid #a56859}.end-warning{color:#f2b5a4;line-height:1.5}.cancel-action{background:transparent;color:#eef3e8;border:1px solid #71806d;margin-left:8px}body.overtime .end-action{background:transparent;color:#f2b5a4}body.overtime .cancel-action{background:transparent;color:#eef3e8}.action:focus-visible{outline:3px solid #fff;outline-offset:4px}.action[hidden]{display:none}</style></head><body><main><nav class="nav"><div class="brand"><span>◷</span> timebox</div><div class="pill">A little perspective on time</div></nav><section class="hero"><div><div class="eyebrow">Your time, in motion</div><h1>Make the<br><em>time</em> count.</h1></div><p class="intro">Start a timebox and make the time count. It will end at a randomly chosen moment, 7 to 14 days from now, followed by 15 to 45 minutes of overtime.</p></section><section class="panel"><div><div class="eyebrow">Looking ahead</div><h2 class="heading">Your timebox</h2><p class="muted">Start when you are ready. Your timebox will end between 10 p.m. and 1 a.m. local time.</p><button class="action" id="start" type="button">Start a timebox</button><button class="action end-action" id="end" type="button" hidden>End timebox</button><button class="action cancel-action" id="cancel-end" type="button" hidden>Cancel</button><p class="end-warning" id="end-warning" role="status"></p><p class="muted" id="status" role="status"></p></div><div class="clocks" aria-label="Time remaining in your timebox"><div class="clock"><div class="dial" id="days-dial"><div class="inner"><div class="number" id="days">—</div></div></div><div class="label">Days remaining</div></div><div class="clock"><div class="dial" id="hours-dial"><div class="inner"><div class="number" id="hours">—</div></div></div><div class="label">Hours</div></div><div class="clock"><div class="dial" id="minutes-dial"><div class="inner"><div class="number" id="minutes">—</div></div></div><div class="label">Minutes</div></div><div class="clock"><div class="dial" id="seconds-dial"><div class="inner"><div class="number" id="seconds">—</div></div></div><div class="label">Seconds</div></div></div></section><section class="lower"><div><div class="eyebrow">Your timebox</div><h2 class="heading">The details</h2></div><div><p class="muted" id="details">Your end time will appear here after you start.</p></div></section><footer class="foot"><span>Time is what you make of it.</span><span id="timezone"></span></footer></main><script>
+.action{border:0;border-radius:99px;background:#c5f36c;color:#101510;font:inherit;font-weight:700;padding:15px 24px;cursor:pointer;margin-top:12px}body.overtime{background:radial-gradient(ellipse at 68% 28%,#4a3919 0,transparent 42%),#19150c}body.overtime .brand span,body.overtime .eyebrow,body.overtime h1 em{color:#f1c75b}body.overtime .dial{background:conic-gradient(#f1c75b calc(var(--p)*1%),#564929 0)}body.overtime .inner{background:#292214}body.overtime .dial:before{border-color:#806c3c}body.overtime .action{background:#f1c75b}body.overtime .panel,body.overtime .lower,body.overtime .foot{border-color:#665630}body.overtime .pill{border-color:#806c3c}body.overtime .muted,body.overtime .intro,body.overtime .label,body.overtime .foot,body.overtime .pill{color:#c7b994}.objectives{border-top:1px solid #465345;padding:30px 0;display:grid;grid-template-columns:1fr 2.2fr;gap:40px}.objectives[hidden]{display:none}.objective-form{display:flex;gap:10px;flex-wrap:wrap}.objective-input{flex:1;min-width:180px;background:#172119;color:#eef3e8;border:1px solid #71806d;border-radius:12px;padding:12px;font:inherit}.objective-list{list-style:none;padding:0;margin:12px 0}.objective-row{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #465345}.objective-row label{flex:1;overflow-wrap:anywhere;display:flex;align-items:center;gap:10px}.objective-row input{accent-color:#c5f36c;width:18px;height:18px;flex:none}.remove-objective{background:transparent;color:#c7b9ac;border:1px solid #71806d;border-radius:99px;padding:7px 12px;cursor:pointer}.objective-form .action{margin:0}.objective-block{margin-top:24px}body.overtime .objectives,body.overtime .objective-row{border-color:#665630}body.overtime .objective-row input{accent-color:#f1c75b}@media(max-width:700px){.objectives{grid-template-columns:1fr;gap:15px}}.message-card{border:1px solid #465345;border-radius:16px;padding:18px;margin:14px 0}.message-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0}.message-controls label{display:flex;align-items:center;gap:6px}.message-controls input[type=number]{width:75px;background:#172119;color:#eef3e8;border:1px solid #71806d;border-radius:8px;padding:7px;font:inherit}.message-text{overflow-wrap:anywhere}.overtime-message{border:1px solid #806c3c;border-radius:16px;padding:20px;margin-top:24px;color:#f8e6ab}.overtime-message[hidden]{display:none}body.overtime .message-card{border-color:#665630}.end-action{background:transparent;color:#f2b5a4;border:1px solid #a56859}.end-warning{color:#f2b5a4;line-height:1.5}.cancel-action{background:transparent;color:#eef3e8;border:1px solid #71806d;margin-left:8px}body.overtime .end-action{background:transparent;color:#f2b5a4}body.overtime .cancel-action{background:transparent;color:#eef3e8}.action:focus-visible{outline:3px solid #fff;outline-offset:4px}.action[hidden]{display:none}</style></head><body><main><nav class="nav"><div class="brand"><span>◷</span> timebox</div><div class="pill">A little perspective on time</div></nav><section class="hero"><div><div class="eyebrow">Your time, in motion</div><h1>Make the<br><em>time</em> count.</h1></div><p class="intro">Start a timebox and make the time count. It will end at a randomly chosen moment, 7 to 14 days from now, with 15 to 45 minutes of overtime if all selected objectives are complete.</p></section><section class="panel"><div><div class="eyebrow">Looking ahead</div><h2 class="heading">Your timebox</h2><p class="muted">Start when you are ready. Your timebox will end between 10 p.m. and 1 a.m. local time.</p><button class="action" id="start" type="button">Start a timebox</button><button class="action end-action" id="end" type="button" hidden>End timebox</button><button class="action cancel-action" id="cancel-end" type="button" hidden>Cancel</button><p class="end-warning" id="end-warning" role="status"></p><p class="muted" id="status" role="status"></p></div><div class="clocks" aria-label="Time remaining in your timebox"><div class="clock"><div class="dial" id="days-dial"><div class="inner"><div class="number" id="days">—</div></div></div><div class="label">Days remaining</div></div><div class="clock"><div class="dial" id="hours-dial"><div class="inner"><div class="number" id="hours">—</div></div></div><div class="label">Hours</div></div><div class="clock"><div class="dial" id="minutes-dial"><div class="inner"><div class="number" id="minutes">—</div></div></div><div class="label">Minutes</div></div><div class="clock"><div class="dial" id="seconds-dial"><div class="inner"><div class="number" id="seconds">—</div></div></div><div class="label">Seconds</div></div></div></section><section class="objectives" id="preview-section" hidden aria-labelledby="preview-title"><div><div class="eyebrow">Looking ahead</div><h2 class="heading" id="preview-title">Overtime preview</h2></div><div><label><input id="preview-toggle" type="checkbox"> Show what is planned for overtime</label><div id="preview-content" hidden><p class="muted">The selected messages will be shown if overtime starts. Changing the active messages or their settings will choose them again.</p><p id="preview-message" class="heading"></p><ul id="preview-subs"></ul><label for="preview-bound">Show an overtime limit</label> <select id="preview-bound"><option value="min">Minimum: 15 minutes</option><option value="max">Maximum: 45 minutes</option></select><p class="muted" id="preview-time"></p></div></div></section><section class="overtime-message" id="overtime-message" aria-live="polite" hidden><div class="eyebrow">Overtime</div><h2 class="heading" id="overtime-message-title"></h2><ul id="overtime-message-subs"></ul></section><section class="lower"><div><div class="eyebrow">Your timebox</div><h2 class="heading">The details</h2></div><div><p class="muted" id="details">Your end time will appear here after you start.</p></div></section><section class="objectives" aria-labelledby="objectives-title"><div><div class="eyebrow">Make it count</div><h2 class="heading" id="objectives-title">Objectives</h2><p class="muted">Keep a list of what matters, and choose objectives for each timebox.</p></div><div><form class="objective-form" id="objective-form"><label for="objective-input" class="label">New objective</label><input class="objective-input" id="objective-input" type="text" required maxlength="500" placeholder="What would you like to achieve?"><button class="action" type="submit">Add objective</button></form><p class="end-warning" id="objectives-status" role="status"></p><div class="objective-block"><h3 class="heading">Your objectives</h3><p class="muted" id="objective-list-help">Choose objectives for your next timebox.</p><ul class="objective-list" id="objective-list"></ul></div><div class="objective-block" id="timebox-objectives-block" hidden><h3 class="heading">This timebox</h3><p class="muted" id="timebox-objectives-help">Mark your objectives complete before the timebox ends to earn overtime.</p><ul class="objective-list" id="timebox-objectives"></ul></div></div></section><section class="objectives" aria-labelledby="messages-title"><div><div class="eyebrow">A little motivation</div><h2 class="heading" id="messages-title">Overtime messages</h2><p class="muted">Choose messages for this timebox. One is chosen for overtime; you can preview it after completing your objectives.</p></div><div><form class="objective-form" id="message-form"><label for="message-input" class="label">New message</label><input class="objective-input" id="message-input" maxlength="500" required placeholder="Write an overtime message"><button class="action" type="submit">Add message</button></form><p class="muted">Message percentages are relative weights: for example, 20% and 80% give those chances. Sub-message percentages are individual chances; the minimum and maximum can adjust the final selection. Zero excludes a message.</p><p class="end-warning" id="messages-status" role="status"></p><div id="message-list"></div></div></section><footer class="foot"><span>Time is what you make of it.</span><span id="timezone"></span></footer></main><script>
 const storageKey = 'timebox-current-v1';
+const objectivesKey = 'timebox-objectives-v1';
+const messagesKey = 'timebox-messages-v1';
 const day = 86400000, hour = 3600000, minute = 60000;
 let box = null;
 try {
@@ -14,6 +16,125 @@ if (box && !(Number.isFinite(box.overtimeEnd) && box.overtimeEnd >= box.end + 15
   box.overtimeEnd = box.end + 15 * minute + Math.floor(Math.random() * (30 * minute + 1));
   try { localStorage.setItem(storageKey, JSON.stringify(box)); } catch (_) {}
 }
+let messages = [];
+try { const data = JSON.parse(localStorage.getItem(messagesKey)); if (Array.isArray(data)) messages = data.filter(m => m && typeof m.id === 'string' && typeof m.text === 'string' && Array.isArray(m.subs)); } catch (_) {}
+let nextMessages = [];
+function makeId() { return (globalThis.crypto && crypto.randomUUID) ? crypto.randomUUID() : Date.now().toString(36) + '-' + Math.random().toString(36).slice(2); }
+function saveMessages() { try { localStorage.setItem(messagesKey, JSON.stringify(messages)); } catch (_) { document.getElementById('messages-status').textContent = 'Your browser could not save your messages; keep this page open.'; } }
+function messageSettings() { return box && !Number.isFinite(box.manuallyEndedAt) && Date.now() < box.end ? (box.messages ||= []) : nextMessages; }
+function saveMessageSettings() { if (box && !Number.isFinite(box.manuallyEndedAt) && Date.now() < box.end) { delete box.overtimeMessage; saveBox(); update(); } }
+function copyMessage(m) { return { id:m.id, text:m.text, chance:100, min:0, max:m.subs.length, subs:m.subs.map(sub => ({ id:sub.id, text:sub.text, chance:100 })) }; }
+function validSettings(settings) {
+  if (settings.length && !settings.some(m => m.chance > 0)) return 'At least one active message must have a chance greater than zero.';
+  for (const m of settings) {
+    const eligible = new Set(m.subs.filter(sub => sub.chance > 0 && sub.text.trim().toLocaleLowerCase() !== m.text.trim().toLocaleLowerCase()).map(sub => sub.text.trim().toLocaleLowerCase())).size;
+    if (!Number.isInteger(m.min) || !Number.isInteger(m.max) || m.min < 0 || m.max < m.min || m.max > eligible) return 'For each active message, choose a minimum and maximum within its number of distinct sub-messages with a chance above zero.';
+  }
+  return '';
+}
+function renderMessages() {
+  const list = document.getElementById('message-list'); list.replaceChildren();
+  const regular = box && !Number.isFinite(box.manuallyEndedAt) && Date.now() < box.end;
+  const locked = box && !Number.isFinite(box.manuallyEndedAt) && Date.now() >= box.end && Date.now() < box.overtimeEnd && allObjectivesComplete();
+  const settings = messageSettings();
+  if (!messages.length) { const p = document.createElement('p'); p.className='muted'; p.textContent='No overtime messages yet.'; list.append(p); }
+  function numberInput(parent, labelText, value, max, onChange) {
+    const label=document.createElement('label'); label.textContent=labelText; const input=document.createElement('input'); input.type='number'; input.min='0'; input.max=String(max); input.step='1'; input.value=String(value); input.disabled=!!locked;
+    input.addEventListener('change', () => { const n=Number(input.value); if (regular && Date.now() >= box.end) { update(); return; } if (input.value.trim() === '' || !Number.isInteger(n) || n < 0 || n > max) { input.value=String(value); document.getElementById('messages-status').textContent='Enter a whole number between 0 and '+max+'.'; return; } onChange(n); const error=validSettings(settings); if(error){ onChange(value); input.value=String(value); document.getElementById('messages-status').textContent=error; return; } saveMessageSettings(); renderMessages(); }); label.append(input); parent.append(label);
+  }
+  for (const m of messages) {
+    const card=document.createElement('div'); card.className='message-card'; const title=document.createElement('strong'); title.className='message-text'; title.textContent=m.text; card.append(title);
+    const controls=document.createElement('div'); controls.className='message-controls';
+    const activeLabel=document.createElement('label'); const check=document.createElement('input'); check.type='checkbox'; check.disabled=!!locked; check.checked=settings.some(x=>x.id===m.id); activeLabel.append(check,document.createTextNode(regular?' Active for this timebox':' Active for next timebox')); controls.append(activeLabel);
+    check.addEventListener('change',()=>{ if(regular && Date.now() >= box.end) { update(); return; } if(check.checked) settings.push(copyMessage(m)); else { const i=settings.findIndex(x=>x.id===m.id); if(i>=0) settings.splice(i,1); } const error=validSettings(settings); if(error){ if(check.checked) settings.pop(); else settings.push(copyMessage(m)); check.checked=!check.checked; document.getElementById('messages-status').textContent=error; return; } saveMessageSettings(); renderMessages(); });
+    const remove=document.createElement('button'); remove.type='button'; remove.className='remove-objective'; remove.textContent='Remove message'; remove.addEventListener('click',()=>{ const i=settings.findIndex(x=>x.id===m.id); const removed=i>=0 ? settings.splice(i,1)[0] : null; const error=validSettings(settings); if(error){ if(removed) settings.splice(i,0,removed); document.getElementById('messages-status').textContent=error; return; } messages=messages.filter(x=>x.id!==m.id); saveMessages(); saveMessageSettings(); renderMessages(); }); controls.append(remove); card.append(controls);
+    const selected=settings.find(x=>x.id===m.id);
+    if(selected){ const cfg=document.createElement('div'); cfg.className='message-controls'; numberInput(cfg,'Message chance %',selected.chance,100,n=>selected.chance=n); numberInput(cfg,'Minimum sub-messages',selected.min,selected.subs.length,n=>selected.min=n); numberInput(cfg,'Maximum sub-messages',selected.max,selected.subs.length,n=>selected.max=n); card.append(cfg); }
+    const sublist=document.createElement('ul'); sublist.className='objective-list';
+    for (const sub of m.subs) { const row=document.createElement('li'); row.className='objective-row'; const text=document.createElement('span'); text.className='message-text'; text.textContent=sub.text; row.append(text); const subcfg=selected && selected.subs.find(x=>x.id===sub.id); if(subcfg){ const c=document.createElement('div'); c.className='message-controls'; numberInput(c,'Chance %',subcfg.chance,100,n=>subcfg.chance=n); row.append(c); } const del=document.createElement('button'); del.type='button'; del.className='remove-objective'; del.textContent='Remove'; del.setAttribute('aria-label','Remove sub-message: '+sub.text); del.addEventListener('click',()=>{ m.subs=m.subs.filter(x=>x.id!==sub.id); if(selected){selected.subs=selected.subs.filter(x=>x.id!==sub.id); selected.max=Math.min(selected.max,selected.subs.length); selected.min=Math.min(selected.min,selected.max);} saveMessages(); saveMessageSettings(); renderMessages(); }); row.append(del); sublist.append(row); } card.append(sublist);
+    const form=document.createElement('form'); form.className='objective-form'; const input=document.createElement('input'); input.className='objective-input'; input.placeholder='Add a sub-message'; input.maxLength=500; input.required=true; input.setAttribute('aria-label','New sub-message for '+m.text); const add=document.createElement('button'); add.type='submit'; add.className='action'; add.textContent='Add sub-message'; form.append(input,add);
+    form.addEventListener('submit',e=>{ e.preventDefault(); const text=input.value.trim(); if(!text)return; if (text.toLocaleLowerCase()===m.text.trim().toLocaleLowerCase() || m.subs.some(x=>x.text.trim().toLocaleLowerCase()===text.toLocaleLowerCase())) { document.getElementById('messages-status').textContent='Each sub-message must have different text from its parent and siblings.'; return; } const sub={id:makeId(),text}; m.subs.push(sub); if(selected){selected.subs.push({...sub,chance:100}); selected.max++;} saveMessages(); saveMessageSettings(); renderMessages(); }); card.append(form); list.append(card);
+  }
+  document.getElementById('messages-status').textContent=validSettings(settings);
+}
+function chooseOvertimeMessage(settings) {
+  const candidates=settings.filter(m=>m.chance>0); if(!candidates.length)return null;
+  let draw=Math.random()*candidates.reduce((n,m)=>n+m.chance,0), chosen=candidates[candidates.length-1];
+  for(const m of candidates){draw-=m.chance;if(draw<0){chosen=m;break;}}
+  const unique=new Set([chosen.text.trim().toLocaleLowerCase()]); const pool=chosen.subs.filter(sub=>{const key=sub.text.trim().toLocaleLowerCase(); if(sub.chance<=0||unique.has(key))return false;unique.add(key);return true;});
+  const picked=pool.filter(sub=>Math.random()*100<sub.chance);
+  while(picked.length>chosen.max) picked.splice(Math.floor(Math.random()*picked.length),1);
+  while(picked.length<chosen.min){const rest=pool.filter(sub=>!picked.includes(sub)); if(!rest.length)break; let n=Math.random()*rest.reduce((sum,sub)=>sum+sub.chance,0), pick=rest[rest.length-1]; for(const sub of rest){n-=sub.chance;if(n<0){pick=sub;break;}} picked.push(pick);}
+  return {text:chosen.text, subs:picked.map(sub=>sub.text)};
+}
+document.getElementById('preview-toggle').addEventListener('change', event => {
+  if (!box || Number.isFinite(box.manuallyEndedAt) || Date.now() >= box.end || !allObjectivesComplete()) { update(); return; }
+  box.previewOvertime = event.target.checked;
+  saveBox(); update();
+});
+document.getElementById('preview-bound').addEventListener('change', event => {
+  if (!box || Date.now() >= box.end || !allObjectivesComplete()) { update(); return; }
+  box.previewBound = event.target.value === 'max' ? 'max' : 'min'; saveBox(); update();
+});
+document.getElementById('message-form').addEventListener('submit',event=>{event.preventDefault();const input=document.getElementById('message-input'),text=input.value.trim();if(!text)return;if(messages.some(m=>m.text.trim().toLocaleLowerCase()===text.toLocaleLowerCase())){document.getElementById('messages-status').textContent='This message already exists.';return;}messages.push({id:makeId(),text,subs:[]});saveMessages();input.value='';renderMessages();input.focus();});
+let objectives = [];
+try {
+  const savedObjectives = JSON.parse(localStorage.getItem(objectivesKey));
+  if (Array.isArray(savedObjectives)) objectives = savedObjectives.filter(item => item && typeof item.id === 'string' && typeof item.text === 'string');
+} catch (_) {}
+let selectedObjectives = new Set();
+let renderedPhase = null;
+function saveObjectives() {
+  try { localStorage.setItem(objectivesKey, JSON.stringify(objectives)); }
+  catch (_) { document.getElementById('objectives-status').textContent = 'Your browser could not save your objectives; keep this page open.'; }
+}
+function saveBox() {
+  try { localStorage.setItem(storageKey, JSON.stringify(box)); }
+  catch (_) { document.getElementById('objectives-status').textContent = 'Your browser could not save this timebox; keep this page open.'; }
+}
+function boxObjectives() { return box && Array.isArray(box.objectives) ? box.objectives : []; }
+function allObjectivesComplete() { return boxObjectives().every(objective => objective.completed === true); }
+function renderObjectives(active, regularTime) {
+  const list = document.getElementById('objective-list');
+  list.replaceChildren();
+  document.getElementById('objective-list-help').textContent = active ? 'These objectives are available for your next timebox.' : 'Choose objectives for your next timebox. With none selected, overtime is available automatically.';
+  if (!objectives.length) {
+    const item = document.createElement('li'); item.className = 'muted'; item.textContent = 'No objectives yet.'; list.append(item);
+  }
+  for (const objective of objectives) {
+    const item = document.createElement('li'); item.className = 'objective-row';
+    const label = document.createElement('label');
+    if (!active) {
+      const checkbox = document.createElement('input'); checkbox.type = 'checkbox'; checkbox.checked = selectedObjectives.has(objective.id);
+      checkbox.addEventListener('change', () => { if (checkbox.checked) selectedObjectives.add(objective.id); else selectedObjectives.delete(objective.id); });
+      label.append(checkbox);
+    }
+    const text = document.createElement('span'); text.textContent = objective.text; label.append(text); item.append(label);
+    const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'remove-objective'; remove.textContent = 'Remove'; remove.setAttribute('aria-label', 'Remove objective: ' + objective.text);
+    remove.addEventListener('click', () => { objectives = objectives.filter(entry => entry.id !== objective.id); selectedObjectives.delete(objective.id); saveObjectives(); renderObjectives(active, regularTime); });
+    item.append(remove); list.append(item);
+  }
+  const block = document.getElementById('timebox-objectives-block'); block.hidden = !box;
+  const current = document.getElementById('timebox-objectives'); current.replaceChildren();
+  if (!box) return;
+  document.getElementById('timebox-objectives-help').textContent = regularTime ? 'Mark your objectives complete before the timebox ends to earn overtime.' : 'Objectives are locked when the timebox ends.';
+  if (!boxObjectives().length) { const item = document.createElement('li'); item.className = 'muted'; item.textContent = 'No objectives selected for this timebox.'; current.append(item); }
+  boxObjectives().forEach((objective, index) => {
+    const item = document.createElement('li'); item.className = 'objective-row';
+    const label = document.createElement('label'); const checkbox = document.createElement('input'); checkbox.type = 'checkbox'; checkbox.checked = objective.completed === true; checkbox.disabled = !regularTime;
+    checkbox.addEventListener('change', () => {
+      if (Date.now() >= box.end || Number.isFinite(box.manuallyEndedAt)) { update(); return; }
+      box.objectives[index].completed = checkbox.checked; saveBox(); update();
+    });
+    const text = document.createElement('span'); text.textContent = objective.text; label.append(checkbox, text); item.append(label); current.append(item);
+  });
+}
+document.getElementById('objective-form').addEventListener('submit', event => {
+  event.preventDefault();
+  const input = document.getElementById('objective-input'); const text = input.value.trim(); if (!text) return;
+  const id = (globalThis.crypto && crypto.randomUUID) ? crypto.randomUUID() : Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);
+  objectives.push({ id, text }); saveObjectives(); input.value = ''; renderedPhase = null; update(); input.focus();
+});
 const startButton = document.getElementById('start');
 const endButton = document.getElementById('end');
 const cancelEndButton = document.getElementById('cancel-end');
@@ -43,6 +164,8 @@ endButton.addEventListener('click', () => {
 });
 cancelEndButton.addEventListener('click', resetEndConfirmation);
 function startTimebox() {
+  const messageError = validSettings(nextMessages);
+  if (messageError) { document.getElementById('messages-status').textContent = messageError; document.getElementById('messages-title').scrollIntoView(); return; }
   resetEndConfirmation();
   const start = Date.now();
   let end;
@@ -50,7 +173,10 @@ function startTimebox() {
   do {
     end = start + 7 * day + Math.floor(Math.random() * (7 * day + 1));
   } while (!(new Date(end).getHours() >= 22 || new Date(end).getHours() < 1));
-  box = { start, end, overtimeEnd: end + 15 * minute + Math.floor(Math.random() * (30 * minute + 1)) };
+  box = { start, end, overtimeEnd: end + 15 * minute + Math.floor(Math.random() * (30 * minute + 1)), objectives: objectives.filter(objective => selectedObjectives.has(objective.id)).map(objective => ({ id: objective.id, text: objective.text, completed: false })) };
+  box.messages = JSON.parse(JSON.stringify(nextMessages));
+  nextMessages = [];
+  selectedObjectives.clear();
   try { localStorage.setItem(storageKey, JSON.stringify(box)); } catch (_) {
     document.getElementById('status').textContent = 'Your browser could not save this timebox; keep this page open.';
   }
@@ -60,10 +186,32 @@ startButton.addEventListener('click', startTimebox);
 function update() {
   const now = Date.now();
   const manuallyEnded = !!box && Number.isFinite(box.manuallyEndedAt);
-  const overtime = !!box && !manuallyEnded && now >= box.end && now < box.overtimeEnd;
-  const target = box ? (now >= box.end ? box.overtimeEnd : box.end) : 0;
+  const eligible = !!box && allObjectivesComplete();
+  const overtime = !!box && !manuallyEnded && eligible && now >= box.end && now < box.overtimeEnd;
+  const target = box ? (now >= box.end && eligible ? box.overtimeEnd : box.end) : 0;
   const remaining = box && !manuallyEnded ? Math.max(0, target - now) : 0;
   const active = !!box && remaining > 0;
+  const regularTime = !!box && !manuallyEnded && now < box.end;
+  const phase = !box ? 'none' : manuallyEnded ? 'manual' : regularTime ? 'regular' : overtime ? 'overtime' : 'ended';
+  const canPreview = regularTime && eligible;
+  const previewOpen = canPreview && !!box.previewOvertime;
+  if ((overtime || previewOpen) && !Object.prototype.hasOwnProperty.call(box, 'overtimeMessage')) { box.overtimeMessage = chooseOvertimeMessage(box.messages || []); saveBox(); }
+  document.getElementById('preview-section').hidden = !canPreview;
+  document.getElementById('preview-toggle').checked = previewOpen;
+  document.getElementById('preview-content').hidden = !previewOpen;
+  if (previewOpen) {
+    const message = box.overtimeMessage;
+    document.getElementById('preview-message').textContent = message ? message.text : 'No overtime message selected.';
+    const subs = document.getElementById('preview-subs'); subs.replaceChildren();
+    if (message) for (const text of message.subs) { const li=document.createElement('li'); li.textContent=text; subs.append(li); }
+    const bound = box.previewBound === 'max' ? 'max' : 'min'; document.getElementById('preview-bound').value = bound;
+    const duration = bound === 'max' ? 45 : 15;
+    document.getElementById('preview-time').textContent = (bound === 'max' ? 'Latest possible end: ' : 'Earliest possible end: ') + new Date(box.end + duration * minute).toLocaleString(undefined, { dateStyle:'medium', timeStyle:'short' }) + ' (' + duration + ' minutes of overtime).';
+  }
+  const messageDisplay = document.getElementById('overtime-message');
+  messageDisplay.hidden = !overtime || !box.overtimeMessage;
+  if (overtime && box.overtimeMessage && phase !== renderedPhase) { document.getElementById('overtime-message-title').textContent = box.overtimeMessage.text; const subs = document.getElementById('overtime-message-subs'); subs.replaceChildren(); for (const text of box.overtimeMessage.subs) { const li=document.createElement('li'); li.textContent=text; subs.append(li); } }
+  if (phase !== renderedPhase) { renderedPhase = phase; renderObjectives(active, regularTime); renderMessages(); }
   document.body.classList.toggle('overtime', overtime);
   document.querySelector('.panel .heading').textContent = overtime ? 'Overtime' : 'Your timebox';
   document.querySelector('.clocks').setAttribute('aria-label', overtime ? 'Time remaining in overtime' : 'Time remaining in your timebox');
@@ -73,12 +221,13 @@ function update() {
   startButton.textContent = box ? 'Start another timebox' : 'Start a timebox';
   const status = document.getElementById('status');
   if (manuallyEnded) status.textContent = 'Your timebox was ended manually. No overtime was started.';
+  else if (box && !active && !eligible) status.textContent = 'Your timebox has ended. Overtime did not start because not all objectives were completed.';
   else if (box && !active) status.textContent = 'Your timebox and overtime have ended.';
   else if (overtime) status.textContent = 'Your timebox has ended. Overtime is running.';
   else if (!box) status.textContent = 'No timebox running yet.';
   else if (!status.textContent.includes('could not save')) status.textContent = 'Your timebox is running.';
   document.getElementById('details').textContent = box
-    ? 'Started ' + new Date(box.start).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) + (manuallyEnded ? ' · Ended manually ' + new Date(box.manuallyEndedAt).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) : ' · Timebox ends ' + new Date(box.end).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) + ' · Overtime ends ' + new Date(box.overtimeEnd).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }))
+    ? 'Started ' + new Date(box.start).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) + (manuallyEnded ? ' · Ended manually ' + new Date(box.manuallyEndedAt).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) : ' · Timebox ends ' + new Date(box.end).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) + (now >= box.end && !eligible ? ' · No overtime: objectives incomplete' : (overtime || now >= box.overtimeEnd ? ' · Overtime ends ' + new Date(box.overtimeEnd).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) : ' · Overtime available if objectives are complete')))
     : 'Your end time will appear here after you start.';
   const values = [['days', Math.floor(remaining / day)], ['hours', Math.floor(remaining % day / hour)], ['minutes', Math.floor(remaining % hour / minute)], ['seconds', Math.floor(remaining % minute / 1000)]];
   for (const [id, n] of values) {
